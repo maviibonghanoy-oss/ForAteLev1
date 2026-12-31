@@ -1073,17 +1073,18 @@
       setTimeout(() => stage.classList.remove("clinking"), 1700);
     }
 
-    function renderText() {
-      document.getElementById("hdrTitle").textContent = GIFT_CONTENT.headerTitle;
-      document.getElementById("hdrSub").textContent = GIFT_CONTENT.headerSubtitle;
-      document.getElementById("eyebrowText").textContent = GIFT_CONTENT.eyebrow;
-      document.getElementById("heroTitle").textContent = GIFT_CONTENT.heroTitle;
-      document.getElementById("heroParagraphs").innerHTML = GIFT_CONTENT.paragraphs
-        .map(p => `<p style="margin-bottom:10px;">${p}</p>`)
-        .join("");
-      document.getElementById("heroSign").textContent = GIFT_CONTENT.signature;
-      document.getElementById("wishCounter").textContent = `0 / ${GIFT_CONTENT.wishes.length} opened`;
-    }
+   function renderText() {
+  document.getElementById("hdrTitle").textContent = GIFT_CONTENT.headerTitle;
+  document.getElementById("hdrSub").textContent = GIFT_CONTENT.headerSubtitle;
+  document.getElementById("eyebrowText").textContent = GIFT_CONTENT.eyebrow;
+  document.getElementById("heroTitle").textContent = GIFT_CONTENT.heroTitle;
+  document.getElementById("heroParagraphs").innerHTML = GIFT_CONTENT.paragraphs
+    .map(p => `<p style="margin-bottom:10px;">${p}</p>`)
+    .join("");
+  document.getElementById("heroSign").textContent = GIFT_CONTENT.signature;
+  document.getElementById("toastText").textContent = GIFT_CONTENT.toasts[0] || "";
+  document.getElementById("wishCounter").textContent = `0 / ${GIFT_CONTENT.wishes.length} opened`;
+}
 
     function initFallingLeaves() {
       const container = document.getElementById("fallingLeaves");
