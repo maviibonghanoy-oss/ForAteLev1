@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Ate Levy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f7f1e3;
+      --paper-rgb: 247, 241, 227;
+      --card: #fffdf7;
+      --ink: #2b241d;
+      --ink-soft: #5f5549;
+      --matcha: #4f7942;
+      --matcha-deep: #243b24;
+      --coffee: #6d4730;
+      --terracotta: #b85d43;
+      --gold: #d9a441;
+      --line: #d6c8b0;
+      --bg-doodle: rgba(79, 121, 66, 0.16);
+      --bg-doodle-warm: rgba(109, 71, 48, 0.14);
+      --bg-grid: rgba(43, 36, 29, 0.045);
+      --margin-line: rgba(184, 93, 67, 0.14);
+      --airmail-red: rgba(184, 93, 67, 0.24);
+      --airmail-sage: rgba(79, 121, 66, 0.24);
+      --tape-bg: rgba(217, 164, 65, 0.28);
+      --jar-aura: rgba(217, 164, 65, 0.22);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(111, 158, 91, 0.2), transparent 40%),
+        radial-gradient(circle at 88% 18%, rgba(217, 164, 65, 0.16), transparent 38%),
+        radial-gradient(circle at 82% 88%, rgba(184, 93, 67, 0.14), transparent 44%),
+        radial-gradient(circle at 22% 84%, rgba(109, 71, 48, 0.14), transparent 42%),
+        linear-gradient(90deg, transparent 0 42px, var(--margin-line) 42px 43.5px, transparent 43.5px),
+        repeating-linear-gradient(
+          0deg,
+          transparent 0 27px,
+          var(--bg-grid) 27px 28px
+        ),
+        var(--paper);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.65;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.3;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E");
+    }
+
+    .airmail-border {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      border: 6px solid transparent;
+      border-image: repeating-linear-gradient(
+        -45deg,
+        var(--airmail-red) 0 12px,
+        transparent 12px 20px,
+        var(--airmail-sage) 20px 32px,
+        transparent 32px 40px
+      ) 6;
+    }
+
+    .bg-botanicals {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body.night {
+      --paper: #121a16;
+      --paper-rgb: 18, 26, 22;
+      --card: #1c2822;
+      --ink: #f3ede2;
+      --ink-soft: #c5bca9;
+      --line: #34473d;
+      --bg-doodle: rgba(145, 196, 134, 0.14);
+      --bg-doodle-warm: rgba(217, 164, 65, 0.13);
+      --bg-grid: rgba(243, 237, 226, 0.035);
+      --margin-line: rgba(217, 164, 65, 0.11);
+      --airmail-red: rgba(217, 120, 92, 0.22);
+      --airmail-sage: rgba(138, 192, 126, 0.22);
+      --tape-bg: rgba(217, 164, 65, 0.22);
+      --jar-aura: rgba(217, 164, 65, 0.32);
+    }
+
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .hand { font-family: 'Caveat', cursive; }
+
+    .sketch-box {
+      background: var(--card);
+      border: 1.8px solid var(--ink);
+      border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+      box-shadow: 4px 6px 0 rgba(43, 36, 29, 0.12);
+      padding: 24px;
+      margin-bottom: 22px;
+      position: relative;
+    }
+
+    .washi-tape {
+      position: absolute;
+      top: -11px;
+      right: 34px;
+      width: 96px;
+      height: 22px;
+      background: repeating-linear-gradient(
+        45deg,
+        var(--tape-bg) 0 6px,
+        rgba(111, 158, 91, 0.22) 6px 12px
+      );
+      border-left: 1px dashed rgba(43, 36, 29, 0.25);
+      border-right: 1px dashed rgba(43, 36, 29, 0.25);
+      transform: rotate(3.5deg);
+      pointer-events: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(var(--paper-rgb), 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--line);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tabs {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 18px 10px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .tab-btn, .pill-btn {
+      border: 1.5px solid var(--ink);
+      background: var(--card);
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: var(--matcha);
+      color: #fff;
+      border-color: var(--matcha-deep);
+    }
+
+    main {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 26px 18px 64px;
+      position: relative;
+      z-index: 1;
+    }
+    .chapter { display: none; }
+    .chapter.active { display: block; animation: fadeIn 0.35s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+    .primary-cta {
+      background: var(--matcha);
+      color: #fff;
+      border: 1.8px solid var(--matcha-deep);
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 2px 3px 0 var(--matcha-deep);
+      transition: transform 0.15s ease;
+    }
+    .primary-cta:active { transform: translateY(2px); }
+
+    /* 1. TOAST CARD WITH SIMPLE SOFT BACKGROUND */
+    .toast-box {
+      text-align: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 22% 58%, rgba(125, 168, 104, 0.16), transparent 52%),
+        radial-gradient(circle at 78% 58%, rgba(109, 71, 48, 0.12), transparent 52%),
+        var(--card);
+    }
+
+    .mugs-stage {
+      position: relative;
+      height: 212px;
+      max-width: 460px;
+      margin: 12px auto;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 0 18px 10px;
+      overflow: visible;
+    }
+    .mugs-arc {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .vessel {
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.52s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      z-index: 2;
+    }
+    .vessel svg {
+      filter: drop-shadow(0 6px 10px rgba(43, 36, 29, 0.14));
+      transition: transform 0.25s ease;
+    }
+    .vessel:hover svg { transform: translateY(-3px); }
+    .mugs-stage.clinking .vessel-matcha { transform: translateX(68px) translateY(-14px) rotate(16deg); }
+    .mugs-stage.clinking .vessel-coffee { transform: translateX(-68px) translateY(-14px) rotate(-16deg); }
+
+    .clink-ring {
+      position: absolute;
+      left: 50%; top: 48%;
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      transform: translate(-50%, -50%) scale(0.2);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .clink-ring.pop { animation: ringPop 0.75s ease-out forwards; }
+    @keyframes ringPop {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.3); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(4.8); }
+    }
+
+    .splash-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      overflow: visible;
+    }
+    .splash-drop {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      border-radius: 50% 50% 50% 10%;
+      transform: translate(-50%, -50%) rotate(-45deg) scale(0.4);
+      opacity: 1;
+      animation: splashFly 0.85s cubic-bezier(0.16, 0.88, 0.32, 1) forwards;
+    }
+    @keyframes splashFly {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) rotate(var(--rot, -45deg)) scale(0.5);
+      }
+      70% { opacity: 0.95; }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(calc(var(--rot, -45deg) + 60deg)) scale(0.85);
+      }
+    }
+
+    /* 2. MEMORY TREE (CENTERED HEADER + CAVEAT FONT + FALLING LEAVES) */
+    .tree-header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .tree-subtitle {
+      font-family: 'Caveat', cursive;
+      font-size: 1.38rem;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+
+    .tree-canvas {
+      position: relative;
+      background:
+        linear-gradient(175deg, rgba(236, 245, 232, 0.75) 0%, rgba(247, 241, 227, 0.92) 68%, rgba(164, 194, 146, 0.38) 100%),
+        var(--card);
+      border: 1.8px solid var(--ink);
+      border-radius: 22px;
+      padding: 20px 16px 38px;
+      overflow: hidden;
+      min-height: 520px;
+    }
+    body.night .tree-canvas {
+      background:
+        linear-gradient(175deg, rgba(32, 52, 41, 0.92) 0%, rgba(24, 36, 30, 0.96) 72%, rgba(56, 86, 62, 0.45) 100%),
+        var(--card);
+    }
+
+    .tree-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .falling-leaves {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      overflow: hidden;
+    }
+    .falling-leaf {
+      position: absolute;
+      top: -24px;
+      width: 15px;
+      height: 9px;
+      border-radius: 85% 0 85% 0;
+      opacity: 0;
+      animation: leafFall var(--dur, 8s) linear var(--delay, 0s) infinite;
+    }
+    @keyframes leafFall {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, -16px, 0) rotate(0deg);
+      }
+      12% { opacity: 0.85; }
+      50% {
+        transform: translate3d(var(--sway, 34px), 270px, 0) rotate(175deg);
+      }
+      88% { opacity: 0.75; }
+      100% {
+        opacity: 0;
+        transform: translate3d(calc(var(--sway, 34px) * -0.4), 560px, 0) rotate(340deg);
+      }
+    }
+
+    .hanging-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 28px 18px;
+      padding-top: 32px;
+    }
+
+    .hanging-card {
+      position: relative;
+      background: rgba(255, 253, 248, 0.95);
+      color: #2b241d;
+      padding: 20px 10px 12px;
+      border: 1.5px solid #2b241d;
+      border-radius: 6px;
+      box-shadow: 3px 5px 0 rgba(43, 36, 29, 0.16);
+      cursor: pointer;
+      transform-origin: top center;
+      animation: sway 5.5s ease-in-out infinite;
+    }
+    .hanging-card:nth-child(even) { animation-delay: -2.4s; }
+    @keyframes sway {
+      0%, 100% { transform: rotate(-1.5deg); }
+      50% { transform: rotate(1.6deg); }
+    }
+
+    .hanging-card::before {
+      content: "";
+      position: absolute;
+      top: -32px;
+      left: 50%;
+      width: 2px;
+      height: 34px;
+      background: #8c6a4a;
+      transform: translateX(-50%);
+    }
+    .pin {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 10px;
+      background: #c59b6d;
+      border: 1.3px solid #2b241d;
+      border-radius: 2px;
+    }
+
+    .raw-photo-box {
+      width: 100%;
+      aspect-ratio: 4 / 4.2;
+      background: #efe7d6;
+      border: 1px solid #cbbda6;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .raw-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .empty-slot {
+      text-align: center;
+      padding: 10px;
+      font-size: 0.78rem;
+      color: #5f5549;
+    }
+    .hanging-caption {
+      margin-top: 8px;
+      font-family: 'Caveat', cursive;
+      font-size: 1.28rem;
+      line-height: 1.15;
+    }
+
+    /* 3. BORDERLESS WATERCOLOR WISH JAR + DANCING ORBITING NOTES */
+    .jar-box {
+      background:
+        radial-gradient(circle at 50% 54%, var(--jar-aura), transparent 56%),
+        var(--card);
+      overflow: hidden;
+    }
+
+    .jar-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 12px 6px 10px;
+      position: relative;
+    }
+
+    .jar-orbit-field {
+      position: relative;
+      width: 100%;
+      max-width: 780px;
+      min-height: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px 0 16px;
+    }
+
+    .orbit-notes {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .dance-chip {
+      position: absolute;
+      max-width: 215px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: rgba(255, 253, 247, 0.94);
+      color: #2b241d;
+      font-family: 'Caveat', cursive;
+      font-size: 1.16rem;
+      line-height: 1.1;
+      box-shadow:
+        0 0 0 1.5px rgba(217, 164, 65, 0.45),
+        0 8px 18px rgba(79, 121, 66, 0.16);
+      opacity: 0;
+      animation: danceAround 4.2s ease-in-out forwards;
+    }
+
+    @keyframes danceAround {
+      0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.75) rotate(0deg);
+      }
+      18% {
+        opacity: 1;
+        transform: translate(calc(var(--tx) * 0.45), calc(var(--ty) * 0.45)) scale(1.03) rotate(var(--rot, -6deg));
+      }
+      52% {
+        opacity: 0.98;
+        transform: translate(var(--tx), calc(var(--ty) - 18px)) scale(1) rotate(calc(var(--rot, -6deg) * -1.2));
+      }
+      82% {
+        opacity: 0.72;
+        transform: translate(calc(var(--tx) * 1.12), calc(var(--ty) + 12px)) scale(0.95) rotate(var(--rot, -6deg));
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(var(--tx) * 1.25), calc(var(--ty) - 34px)) scale(0.8) rotate(0deg);
+      }
+    }
+
+    .jar-clickable {
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      user-select: none;
+      transition: transform 0.25s ease;
+      width: 100%;
+      max-width: 344px;
+      position: relative;
+      z-index: 2;
+    }
+    .jar-clickable:hover { transform: scale(1.015); }
+    .jar-clickable.shake { animation: jarShake 0.55s ease; }
+    @keyframes jarShake {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-3.5deg) translateY(-4px); }
+      45% { transform: rotate(3.5deg) translateY(-6px); }
+      70% { transform: rotate(-2deg) translateY(-2px); }
+    }
+
+    .jar-lid {
+      width: 152px;
+      height: 30px;
+      border-radius: 12px 12px 6px 6px;
+      border: none;
+      background:
+        radial-gradient(circle at 30% 35%, rgba(255,255,255,0.45), transparent 60%),
+        linear-gradient(135deg, #d7b287, #a4764c);
+      box-shadow: 0 5px 12px rgba(109, 71, 48, 0.22);
+      position: relative;
+      z-index: 2;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .jar-clickable.shake .jar-lid {
+      transform: translateY(-12px) rotate(-6deg);
+    }
+
+    .watercolor-jar {
+      width: 100%;
+      min-height: 356px;
+      margin-top: -4px;
+      padding: 26px 20px 26px;
+      border-radius: 34px 34px 64px 64px;
+      border: none;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(126, 173, 114, 0.36), transparent 56%),
+        radial-gradient(circle at 84% 76%, rgba(217, 164, 65, 0.32), transparent 58%),
+        radial-gradient(circle at 48% 95%, rgba(184, 93, 67, 0.2), transparent 62%),
+        rgba(255, 253, 247, 0.84);
+      box-shadow:
+        0 0 0 2px rgba(145, 168, 134, 0.38),
+        0 14px 32px rgba(79, 121, 66, 0.14),
+        inset 16px 0 26px rgba(255,255,255,0.68),
+        inset -16px 0 22px rgba(111,158,91,0.18);
+    }
+    .watercolor-jar::before {
+      content: "";
+      position: absolute;
+      top: 20px;
+      left: 18px;
+      width: 13px;
+      height: 76%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.78), rgba(255,255,255,0.05));
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .jar-header-tag {
+      position: relative;
+      z-index: 3;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 10px;
+    }
+
+    .jar-flow-stage {
+      position: relative;
+      width: 100%;
+      min-height: 255px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+    }
+
+    .floating-note {
+      position: absolute;
+      width: 92%;
+      max-width: 278px;
+      padding: 16px 16px;
+      border-radius: 16px;
+      border: none;
+      background:
+        radial-gradient(circle at 90% 15%, rgba(111,158,91,0.18), transparent 58%),
+        #fffdf7;
+      color: #2b241d;
+      box-shadow:
+        0 0 0 1.5px rgba(217, 164, 65, 0.45),
+        0 10px 22px rgba(109, 71, 48, 0.13);
+      transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .floating-note.depth-0 {
+      opacity: 1;
+      transform: translateY(0px) rotate(-1deg) scale(1);
+      z-index: 3;
+      animation: noteFloat 4.4s ease-in-out infinite;
+    }
+    .floating-note.depth-1 {
+      opacity: 0.55;
+      transform: translateY(-48px) translateX(-12px) rotate(-5deg) scale(0.9);
+      z-index: 2;
+    }
+    .floating-note.depth-2 {
+      opacity: 0.28;
+      transform: translateY(56px) translateX(14px) rotate(4.5deg) scale(0.84);
+      z-index: 1;
+    }
+
+    @keyframes noteFloat {
+      0%, 100% { transform: translateY(-4px) rotate(-1.2deg); }
+      50% { transform: translateY(6px) rotate(1.3deg); }
+    }
+
+    .note-meta {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--matcha);
+      margin-bottom: 4px;
+    }
+
+    .note-body {
+      font-family: 'Caveat', cursive;
+      font-size: 1.48rem;
+      line-height: 1.18;
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72);
+      display: none; align-items: center; justify-content: center; padding: 18px; z-index: 100;
+    }
+    .modal.open { display: flex; }
+    .modal-inner {
+      background: var(--card); color: var(--ink); max-width: 480px; width: 100%;
+      max-height: 86vh; overflow-y: auto;
+      border: 2px solid var(--ink); border-radius: 16px; padding: 20px; text-align: center;
+    }
+    .modal-inner img { width: 100%; max-height: 360px; object-fit: contain; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+
+  <div class="airmail-border" aria-hidden="true"></div>
+
+  <svg class="bg-botanicals" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="var(--bg-doodle)" stroke-width="2.2" stroke-linecap="round">
+      <path d="M-20 190 Q90 130 195 45" />
+      <ellipse cx="60" cy="132" rx="22" ry="10" transform="rotate(-28 60 132)" fill="var(--bg-doodle)" />
+      <ellipse cx="115" cy="95" rx="24" ry="10" transform="rotate(-35 115 95)" fill="var(--bg-doodle)" />
+      <ellipse cx="155" cy="65" rx="18" ry="8" transform="rotate(-42 155 65)" fill="var(--bg-doodle)" />
+      <path d="M52 155 Q42 215 85 255" />
+      <ellipse cx="72" cy="222" rx="16" ry="8" transform="rotate(24 72 222)" fill="var(--bg-doodle)" />
+    </g>
+    <g fill="none" stroke="var(--bg-doodle-warm)" stroke-width="2" stroke-dasharray="5 7">
+      <path d="M1110 85 Q1260 130 1450 240" />
+    </g>
+    <g fill="none" stroke="var(--bg-doodle-warm)" stroke-width="1.6">
+      <circle cx="1355" cy="112" r="28" stroke-dasharray="4 3" />
+      <circle cx="1355" cy="112" r="21" />
+    </g>
+    <g fill="var(--bg-doodle-warm)">
+      <path d="M1240 120 l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" />
+      <circle cx="1320" cy="172" r="4" />
+      <circle cx="1175" cy="95" r="3" />
+    </g>
+    <g fill="none" stroke="var(--bg-doodle-warm)" stroke-width="3" opacity="0.65">
+      <circle cx="96" cy="818" r="54" />
+      <circle cx="101" cy="822" r="51" stroke-width="1.4" stroke-dasharray="45 14 70 18" />
+    </g>
+    <g fill="var(--bg-doodle-warm)" opacity="0.9">
+      <ellipse cx="168" cy="748" rx="16" ry="10" transform="rotate(-22 168 748)" />
+      <path d="M155 750 Q168 748 181 745" fill="none" stroke="var(--paper)" stroke-width="1.8" />
+      <ellipse cx="208" cy="780" rx="14" ry="8.5" transform="rotate(30 208 780)" />
+      <path d="M197 776 Q208 780 219 785" fill="none" stroke="var(--paper)" stroke-width="1.8" />
+    </g>
+    <g fill="none" stroke="var(--bg-doodle)" stroke-width="2.2" stroke-linecap="round">
+      <path d="M1460 710 Q1330 690 1220 820" />
+      <ellipse cx="1355" cy="705" rx="26" ry="12" transform="rotate(-10 1355 705)" fill="var(--bg-doodle)" />
+      <ellipse cx="1295" cy="738" rx="24" ry="11" transform="rotate(28 1295 738)" fill="var(--bg-doodle)" />
+      <ellipse cx="1255" cy="788" rx="20" ry="10" transform="rotate(42 1255 788)" fill="var(--bg-doodle)" />
+    </g>
+  </svg>
+
+  <svg width="0" height="0" style="position:absolute">
+    <filter id="ink-wobble">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" />
+    </filter>
+  </svg>
+
+  <header>
+    <div class="header-inner">
+      <div>
+        <div class="serif" id="hdrTitle" style="font-size:1.35rem;font-weight:700;"></div>
+        <div id="hdrSub" style="font-size:0.76rem;color:var(--ink-soft);"></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button class="pill-btn" onclick="toggleNight()">🌙 Sky</button>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="welcome" onclick="switchTab('welcome')">Into 2027</button>
+      <button class="tab-btn" data-tab="tree" onclick="switchTab('tree')">I'm Thankful For</button>
+      <button class="tab-btn" data-tab="jar" onclick="switchTab('jar')">My Wishes For You</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- WELCOME + ICED CUPS -->
+    <section class="chapter active" id="tab-welcome">
+      <div class="sketch-box">
+        <div class="washi-tape" aria-hidden="true"></div>
+        <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--matcha);font-weight:700;" id="eyebrowText"></div>
+        <h1 class="serif" id="heroTitle" style="font-size:clamp(2rem,4vw,2.7rem);line-height:1.12;margin:6px 0 12px;"></h1>
+        <div id="heroParagraphs"></div>
+        <div class="hand" id="heroSign" style="font-size:1.6rem;color:var(--coffee);margin-top:12px;"></div>
+      </div>
+
+      <div class="sketch-box toast-box">
+        <h2 class="serif" style="font-size:1.7rem;">A Toast Across the Miles</h2>
+        <div class="mugs-stage" id="mugsStage">
+          <svg class="mugs-arc" viewBox="0 0 460 212" aria-hidden="true">
+            <path d="M 94 126 Q 230 38 366 126" fill="none" stroke="var(--line)" stroke-width="1.8" stroke-dasharray="5 6" />
+            <circle cx="230" cy="82" r="3" fill="var(--gold)" />
+          </svg>
+          <div class="clink-ring" id="clinkRing"></div>
+          <div class="splash-layer" id="splashLayer"></div>
+
+          <!-- Iced Matcha Cup with Handle -->
+          <div class="vessel vessel-matcha" onclick="clinkMugs('🧊🍵 Levy’s Iced Matcha: crisp, calm, grounded.', 'matcha')">
+            <svg width="118" height="106" viewBox="0 0 136 118" filter="url(#ink-wobble)">
+              <defs>
+                <linearGradient id="icedMatchaDrink" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#e9f2dc" stop-opacity="0.92" />
+                  <stop offset="32%" stop-color="#98c27e" stop-opacity="0.92" />
+                  <stop offset="100%" stop-color="#537c40" stop-opacity="0.96" />
+                </linearGradient>
+                <linearGradient id="glassShine" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55" />
+                  <stop offset="45%" stop-color="#ffffff" stop-opacity="0.08" />
+                  <stop offset="100%" stop-color="#d8eef3" stop-opacity="0.32" />
+                </linearGradient>
+              </defs>
+              <!-- Handle -->
+              <path d="M31 44 C10 44, 10 92, 33 92" fill="none" stroke="#2b241d" stroke-width="10" stroke-linecap="round" />
+              <path d="M31 44 C14 44, 14 92, 33 92" fill="none" stroke="#e9f4f6" stroke-width="5.5" stroke-linecap="round" opacity="0.8" />
+              <!-- Base shadow -->
+              <ellipse cx="72" cy="108" rx="34" ry="4.5" fill="rgba(43,36,29,0.12)" />
+              <!-- Glass body -->
+              <path d="M30 34 L37 97 C38 103, 48 106, 72 106 C96 106, 106 103, 107 97 L114 34 Z" fill="rgba(224,242,245,0.34)" stroke="#2b241d" stroke-width="2.5" stroke-linejoin="round" />
+              <!-- Iced matcha layers -->
+              <path d="M33 56 L38 96 C39 101, 49 104, 72 104 C95 104, 105 101, 106 96 L111 56 Z" fill="url(#icedMatchaDrink)" />
+              <!-- Ice cubes -->
+              <rect x="44" y="34" width="21" height="19" rx="4" transform="rotate(-11 54 43)" fill="rgba(255,255,255,0.68)" stroke="rgba(255,255,255,0.95)" stroke-width="1.4" />
+              <rect x="69" y="37" width="22" height="18" rx="4" transform="rotate(13 80 46)" fill="rgba(232,247,250,0.62)" stroke="rgba(255,255,255,0.92)" stroke-width="1.4" />
+              <rect x="57" y="49" width="18" height="16" rx="3.5" transform="rotate(5 66 57)" fill="rgba(255,255,255,0.48)" stroke="rgba(255,255,255,0.85)" stroke-width="1.2" />
+              <!-- Glass reflection & condensation -->
+              <path d="M40 42 L44 92" fill="none" stroke="url(#glassShine)" stroke-width="5" stroke-linecap="round" />
+              <circle cx="96" cy="70" r="2.2" fill="rgba(255,255,255,0.75)" />
+              <circle cx="92" cy="84" r="1.6" fill="rgba(255,255,255,0.7)" />
+              <circle cx="48" cy="78" r="1.8" fill="rgba(255,255,255,0.7)" />
+              <!-- Rim -->
+              <ellipse cx="72" cy="34" rx="42" ry="9" fill="rgba(235,248,250,0.45)" stroke="#2b241d" stroke-width="2.2" />
+            </svg>
+            <div style="font-size:0.82rem;font-weight:700;">Levy’s Iced Matcha</div>
+          </div>
+
+          <!-- Iced Coffee Cup with Handle -->
+          <div class="vessel vessel-coffee" onclick="clinkMugs('🧊☕ Melvie’s Iced Coffee: chilled roast cheering you on.', 'coffee')">
+            <svg width="118" height="106" viewBox="0 0 136 118" filter="url(#ink-wobble)">
+              <defs>
+                <linearGradient id="icedCoffeeDrink" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#e8d6c3" stop-opacity="0.92" />
+                  <stop offset="35%" stop-color="#8b5a3b" stop-opacity="0.92" />
+                  <stop offset="100%" stop-color="#3c2213" stop-opacity="0.97" />
+                </linearGradient>
+              </defs>
+              <!-- Handle -->
+              <path d="M105 44 C126 44, 126 92, 103 92" fill="none" stroke="#2b241d" stroke-width="10" stroke-linecap="round" />
+              <path d="M105 44 C122 44, 122 92, 103 92" fill="none" stroke="#e9f4f6" stroke-width="5.5" stroke-linecap="round" opacity="0.8" />
+              <!-- Base shadow -->
+              <ellipse cx="64" cy="108" rx="34" ry="4.5" fill="rgba(43,36,29,0.12)" />
+              <!-- Glass body -->
+              <path d="M22 34 L29 97 C30 103, 40 106, 64 106 C88 106, 98 103, 99 97 L106 34 Z" fill="rgba(224,242,245,0.34)" stroke="#2b241d" stroke-width="2.5" stroke-linejoin="round" />
+              <!-- Iced coffee layers -->
+              <path d="M25 56 L30 96 C31 101, 41 104, 64 104 C87 104, 97 101, 98 96 L103 56 Z" fill="url(#icedCoffeeDrink)" />
+              <!-- Ice cubes -->
+              <rect x="36" y="34" width="21" height="19" rx="4" transform="rotate(9 46 43)" fill="rgba(255,255,255,0.68)" stroke="rgba(255,255,255,0.95)" stroke-width="1.4" />
+              <rect x="61" y="36" width="22" height="18" rx="4" transform="rotate(-12 72 45)" fill="rgba(232,247,250,0.62)" stroke="rgba(255,255,255,0.92)" stroke-width="1.4" />
+              <rect x="49" y="49" width="18" height="16" rx="3.5" transform="rotate(-6 58 57)" fill="rgba(255,255,255,0.48)" stroke="rgba(255,255,255,0.85)" stroke-width="1.2" />
+              <!-- Glass reflection & condensation -->
+              <path d="M32 42 L36 92" fill="none" stroke="url(#glassShine)" stroke-width="5" stroke-linecap="round" />
+              <circle cx="88" cy="72" r="2.2" fill="rgba(255,255,255,0.75)" />
+              <circle cx="84" cy="86" r="1.6" fill="rgba(255,255,255,0.7)" />
+              <circle cx="40" cy="79" r="1.8" fill="rgba(255,255,255,0.7)" />
+              <!-- Rim -->
+              <ellipse cx="64" cy="34" rx="42" ry="9" fill="rgba(235,248,250,0.45)" stroke="#2b241d" stroke-width="2.2" />
+            </svg>
+            <div style="font-size:0.82rem;font-weight:700;">Melvie's Iced Coffee</div>
+          </div>
+        </div>
+        <button class="primary-cta" onclick="clinkMugs()">Clink Our Cups To Welcome 2027!</button>
+        <p id="toastText" style="margin-top:12px;font-size:0.92rem;"></p>
+      </div>
+    </section>
+
+    <!-- HANGING RAW PHOTOS IN A VISIBLE HAND-DRAWN TREE -->
+    <section class="chapter" id="tab-tree">
+      <div class="sketch-box">
+        <div class="tree-header">
+          <h2 class="serif" style="font-size:1.95rem;">I'm Thankful For</h2>
+          <p class="tree-subtitle">Tap any hanging photo to read the note behind it.</p>
+        </div>
+
+        <div class="tree-canvas">
+          <div class="falling-leaves" id="fallingLeaves" aria-hidden="true"></div>
+          <svg class="tree-svg" viewBox="0 0 900 560" preserveAspectRatio="none" filter="url(#ink-wobble)">
+            <path d="M0 520 Q450 492 900 525 L900 560 L0 560 Z" fill="rgba(111,158,91,0.28)" />
+            <path d="M424 536 C438 430, 442 325, 446 165 L458 165 C460 325, 466 430, 484 536 C470 522, 460 518, 452 536 C444 518, 434 522, 424 536 Z"
+                  fill="#7c5b43" stroke="#3e2c1f" stroke-width="3.2" stroke-linejoin="round" />
+            <path d="M448 250 C315 182, 195 126, 56 86" stroke="#6c4d36" stroke-width="16" fill="none" stroke-linecap="round" />
+            <path d="M448 250 C315 182, 195 126, 56 86" stroke="#3e2c1f" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.65" />
+            <path d="M454 242 C595 178, 725 124, 846 84" stroke="#6c4d36" stroke-width="16" fill="none" stroke-linecap="round" />
+            <path d="M454 242 C595 178, 725 124, 846 84" stroke="#3e2c1f" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.65" />
+            <path d="M446 334 C295 300, 170 286, 48 302" stroke="#6c4d36" stroke-width="12" fill="none" stroke-linecap="round" />
+            <path d="M456 328 C615 296, 735 282, 854 304" stroke="#6c4d36" stroke-width="12" fill="none" stroke-linecap="round" />
+            <circle cx="115" cy="96" r="76" fill="rgba(79,121,66,0.34)" stroke="#4f7942" stroke-width="2" />
+            <circle cx="245" cy="68" r="88" fill="rgba(111,158,91,0.34)" stroke="#4f7942" stroke-width="2" />
+            <circle cx="452" cy="54" r="106" fill="rgba(96,143,80,0.36)" stroke="#4f7942" stroke-width="2.2" />
+            <circle cx="655" cy="72" r="88" fill="rgba(111,158,91,0.34)" stroke="#4f7942" stroke-width="2" />
+            <circle cx="788" cy="100" r="74" fill="rgba(79,121,66,0.34)" stroke="#4f7942" stroke-width="2" />
+            <ellipse cx="185" cy="130" rx="18" ry="9" transform="rotate(-24 185 130)" fill="rgba(217,164,65,0.45)" />
+            <ellipse cx="452" cy="128" rx="22" ry="10" transform="rotate(8 452 128)" fill="rgba(217,164,65,0.42)" />
+            <ellipse cx="718" cy="134" rx="18" ry="9" transform="rotate(26 718 134)" fill="rgba(217,164,65,0.45)" />
+          </svg>
+          <div class="hanging-grid" id="hangingGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BORDERLESS WATERCOLOR WISH JAR + DANCING NOTES AROUND IT -->
+    <section class="chapter" id="tab-jar">
+      <div class="sketch-box jar-box">
+        <div class="jar-stage">
+          <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--matcha);font-weight:700;">Tap the Jar to Float a Note Inside</div>
+          <h2 class="serif" style="font-size:1.95rem;margin-top:4px;">My Wishes For You, Ate Levy</h2>
+          <p style="font-size:0.88rem;color:var(--ink-soft);">Every click reveals a random wish drifting gently inside and dancing around the jar.</p>
+
+          <div class="jar-orbit-field">
+            <div class="orbit-notes" id="orbitNotes" aria-hidden="true"></div>
+
+            <div class="jar-clickable" id="wishJarBtn" onclick="openRandomWish()" role="button" tabindex="0" aria-label="Open a random wish inside the jar">
+              <div class="jar-lid"></div>
+              <div class="watercolor-jar">
+                <div class="jar-header-tag">25 Wishes Jar</div>
+                <div class="jar-flow-stage" id="jarFlowStage">
+                  <div class="floating-note depth-0" id="idleNote">
+                    <div class="note-meta">TAP TO OPEN</div>
+                    <div class="note-body">Click the jar to watch a wish float inside ✨</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;">
+            <button class="primary-cta" onclick="openRandomWish()">Pull Another Wish ✨</button>
+            <span id="wishCounter" style="font-size:0.8rem;color:var(--ink-soft);">0 / 25 opened</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="photoModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-inner">
+      <div id="modalMedia"></div>
+      <h3 class="serif" id="modalTitle" style="font-size:1.5rem;"></h3>
+      <p id="modalStory" style="font-size:0.95rem;color:var(--ink-soft);margin:8px 0 16px;text-align:left;"></p>
+      <button class="pill-btn" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const GIFT_CONTENT = {
+      headerTitle: "A Little New Year Surprise",
+      headerSubtitle: "mailed from afar.",
+      eyebrow: "just a little reminder that you're loved",
+      heroTitle: "Happy New Year, Ate Levy!",
+      paragraphs: [
+        "Even though we're miles apart, you're still one of the first people I wanted to celebrate as we welcome 2027. I wish we could spend New Year's together, just like our usual dates, catching up over coffee and matcha and talking about anything and everything. I miss those little moments more than u know. I love u and I miss u so much. Until our next coffee and matcha date, sending you lots of love from Taiwan!",
+        "Keep your matcha mornings slow and soft, and know my coffee cup is always cheering you on."
+      ],
+      signature: "With love, Bembem 𑣲⋆",
+      toasts: [
+        "Until our next coffee date, sending you all my love from taiwan."
+      ],
+      photos: [
+        {
+          id: 1,
+          title: "for being my ate",
+          story: "I'm really grateful to have you as my ate. I know I don't always say it, but I appreciate how you always look out for me and how much I can learn from you. Thank you for making time for me, listening to all my stories, and giving me advice whenever I need it. I may not always say it, but I notice even the little things you do, and they mean a lot to me. I hope you know how lucky I feel to have you as my ate.",
+          imageUrl: "5.jpg"
+        },
+        {
+          id: 2,
+          title: "for making my graduation extra special",
+          story: "My graduation wouldn't have felt the same without you there. Having you show up and celebrate such an important day with me meant so much. It made me even happier knowing I got to share that moment with you. I'll always remember that day, and I'm really thankful you were part of it.",
+          imageUrl: "9.jpg"
+        },
+        {
+          id: 3,
+          title: "for all our dates",
+          story: "From coffee dates to food trips and random hangouts, I honestly enjoy every moment we spend together. It doesn't even matter where we go or what we do; I just love having you around. I miss being able to ask you out whenever we feel like going somewhere. I hope we get to make up for all the missed dates when we're together again. More coffee, more food trips, and more kwentuhan soon!",
+          imageUrl: "7.jpg"
+        },
+        {
+          id: 4,
+          title: "for listening to all my stories",
+          story: "I swear, I always have something to tell you, whether it's something important or just a random little thing that happened during my day. Thank you for always listening and letting me share even the smallest details of my life. I love that I have someone I can tell almost everything to without feeling like I'm talking too much. I hope you don't get tired of my endless stories because I still have so many more to tell you!",
+          imageUrl: "4.jpg"
+        },
+        {
+          id: 5,
+          title: "for being my fav kaaway",
+          story: "It's funny how I used to be so maldita to you when we were kids. Look at us now! We've grown up, but I still love teasing and annoying you whenever I get the chance. I love how we can laugh at the most random things and have our little arguments without taking them too seriously. I'm glad we've become closer over the years. You're not just my favorite kaaway, but also one of my favorite people. Wouldn't trade our bond for anything!",
+          imageUrl: "2.jpg"
+        },
+        {
+          id: 6,
+          title: "for running with me",
+          story: "I miss our runs and the little routines we used to have. Those moments became something I always looked forward to, not just because we got to run together, but because I got to spend time with you. I miss our conversations, our little laughs, and even the coffee after our runs. I hope we get to do all of that again soon. Next time, more running and more coffee dates!",
+          imageUrl: "1.jpg"
+        },
+        {
+          id: 7,
+          title: "for always making me feel I have someone to count on",
+          story: "Thank you for making me feel that I always have someone I can count on. It's comforting to know that I have you whenever I need someone to talk to, ask for advice, or simply share what's going on in my life. Even with the distance between us, you've never made me feel like I'm on my own. Your support means so much to me, and I hope you know that you can always count on me too.",
+          imageUrl: "3.jpg"
+        },
+        {
+          id: 8,
+          title: "for simply being you",
+          story: "Lastly, thank you for simply being you. I'm so grateful for all the memories we've made and for all the little moments that have brought us closer. Thank you for being someone I can laugh with, learn from, and be myself around. I may not always express it, but I love and appreciate you more than you know. No matter how far apart we are or where life takes us, you'll always have a special place in my heart. I hope 2027 brings you so much happiness, love, and everything you've been wishing for. You deserve all the good things coming your way. I love you, Ate!",
+          imageUrl: "8.jpg"
+        }
+      ],
+      wishes: [
+        "I wish you more happy days than difficult ones.",
+        "I wish all the things you've been working hard for finally fall into place.",
+        "I wish you never doubt how capable and amazing you are.",
+        "I wish you get to travel to places you've always wanted to visit.",
+        "I wish you always have someone to lean on when things get heavy.",
+        "I wish you never feel like you have to figure everything out alone.",
+        "I wish you more opportunities that make you excited about life.",
+        "I wish you find happiness even in the simplest things.",
+        "I wish you always have enough time for yourself and the things you love.",
+        "I wish you receive the same kindness you give to other people.",
+        "I wish every little dream you've been keeping to yourself comes true.",
+        "I wish you never lose that spark that makes you who you are.",
+        "I wish we could make more memories together this year.",
+        "I wish our next coffee date comes sooner than we expect.",
+        "I wish you always remember how loved and appreciated you are.",
+        "I wish 2027 becomes one of those years you'll look back on with a big smile.",
+        "I wish I could give you a hug whenever you need one.",
+        "I wish you knew how much the little things you do mean to me.",
+        "I wish we lived a little closer so random coffee dates were easier.",
+        "I wish we never run out of things to talk and laugh about.",
+        "I wish you always have reasons to be excited for tomorrow.",
+        "I wish you get spoiled with all the good things you deserve.",
+        "I wish you have more days when everything just feels right.",
+        "I wish you keep growing without forgetting to enjoy where you are now.",
+        "I wish you know that you'll always have someone cheering you on from afar."
+      ]
+    };
+
+    let clinkIdx = 0;
+    let remainingWishIndices = [];
+    let openedCount = 0;
+    let floatingHistory = [];
+
+    function switchTab(id) {
+      document.querySelectorAll(".chapter").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
+      document.getElementById("tab-" + id).classList.add("active");
+    }
+
+    function toggleNight() { document.body.classList.toggle("night"); }
+
+    function triggerDrinkSplash(mode = "both") {
+      const layer = document.getElementById("splashLayer");
+      const matchaColors = ["#7da868", "#9bc484", "#5c8a47"];
+      const coffeeColors = ["#6d4730", "#9c6c4c", "#472c1c"];
+      const count = 18;
+
+      for (let i = 0; i < count; i++) {
+        const drop = document.createElement("span");
+        drop.className = "splash-drop";
+
+        const isMatcha = mode === "matcha" ? true : mode === "coffee" ? false : i % 2 === 0;
+        const palette = isMatcha ? matchaColors : coffeeColors;
+        drop.style.background = palette[i % palette.length];
+
+        const size = 7 + Math.random() * 8;
+        drop.style.width = size + "px";
+        drop.style.height = size + "px";
+
+        const baseAngle = isMatcha ? (-155 + Math.random() * 75) : (-100 + Math.random() * 75);
+        const rad = (baseAngle * Math.PI) / 180;
+        const dist = 55 + Math.random() * 75;
+        const dx = Math.cos(rad) * dist;
+        const dy = Math.sin(rad) * dist - 12;
+
+        drop.style.setProperty("--dx", dx.toFixed(1) + "px");
+        drop.style.setProperty("--dy", dy.toFixed(1) + "px");
+        drop.style.setProperty("--rot", (baseAngle + 90).toFixed(0) + "deg");
+
+        layer.appendChild(drop);
+        setTimeout(() => drop.remove(), 900);
+      }
+    }
+
+    function clinkMugs(customMsg, singleSide) {
+      const stage = document.getElementById("mugsStage");
+      const ring = document.getElementById("clinkRing");
+      stage.classList.remove("clinking");
+      ring.classList.remove("pop");
+      void stage.offsetWidth;
+      stage.classList.add("clinking");
+
+      setTimeout(() => {
+        ring.classList.add("pop");
+        triggerDrinkSplash(singleSide || "both");
+      }, 240);
+
+      document.getElementById("toastText").textContent =
+        customMsg || GIFT_CONTENT.toasts[clinkIdx++ % GIFT_CONTENT.toasts.length];
+
+      setTimeout(() => stage.classList.remove("clinking"), 1700);
+    }
+
+    function renderText() {
+      document.getElementById("hdrTitle").textContent = GIFT_CONTENT.headerTitle;
+      document.getElementById("hdrSub").textContent = GIFT_CONTENT.headerSubtitle;
+      document.getElementById("eyebrowText").textContent = GIFT_CONTENT.eyebrow;
+      document.getElementById("heroTitle").textContent = GIFT_CONTENT.heroTitle;
+      document.getElementById("heroParagraphs").innerHTML = GIFT_CONTENT.paragraphs
+        .map(p => `<p style="margin-bottom:10px;">${p}</p>`)
+        .join("");
+      document.getElementById("heroSign").textContent = GIFT_CONTENT.signature;
+      document.getElementById("wishCounter").textContent = `0 / ${GIFT_CONTENT.wishes.length} opened`;
+    }
+
+    function initFallingLeaves() {
+      const container = document.getElementById("fallingLeaves");
+      const colors = ["rgba(79,121,66,0.7)", "rgba(125,168,104,0.75)", "rgba(217,164,65,0.75)", "rgba(184,93,67,0.55)"];
+      container.innerHTML = Array.from({ length: 16 }, (_, i) => {
+        const left = ((i * 6.3 + (i % 3) * 2.5) % 96).toFixed(1);
+        const dur = (7.5 + (i % 5) * 1.4).toFixed(1) + "s";
+        const delay = (-((i * 1.3) % 8)).toFixed(1) + "s";
+        const sway = (i % 2 === 0 ? 1 : -1) * (24 + (i % 4) * 12) + "px";
+        const color = colors[i % colors.length];
+        return `<span class="falling-leaf" style="left:${left}%;background:${color};--dur:${dur};--delay:${delay};--sway:${sway};"></span>`;
+      }).join("");
+    }
+
+    function renderTree() {
+      const grid = document.getElementById("hangingGrid");
+      grid.innerHTML = GIFT_CONTENT.photos.map(item => `
+        <div class="hanging-card" onclick="openModal(${item.id})">
+          <div class="pin"></div>
+          <div class="raw-photo-box">
+            ${item.imageUrl
+              ? `<img src="${item.imageUrl}" alt="${item.title}" onerror="this.parentElement.innerHTML='<div class=\\'empty-slot\\'>🌿 ${item.imageUrl}</div>'" />`
+              : `<div class="empty-slot">🌿 Memory #${item.id}</div>`}
+          </div>
+          <div class="hanging-caption">${item.title}</div>
+        </div>
+      `).join("");
+    }
+
+    function openModal(id) {
+      const item = GIFT_CONTENT.photos.find(p => p.id === id);
+      document.getElementById("modalMedia").innerHTML = item.imageUrl
+        ? `<img src="${item.imageUrl}" alt="${item.title}" onerror="this.style.display='none'" />`
+        : `<p style="padding:24px;color:var(--ink-soft);">🌿 ${item.title}</p>`;
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalStory").textContent = item.story || "";
+      document.getElementById("photoModal").classList.add("open");
+    }
+
+    function closeModal() { document.getElementById("photoModal").classList.remove("open"); }
+
+    function spawnDancingNotesAroundJar(wishText, wishNum) {
+      const field = document.getElementById("orbitNotes");
+      const spots = [
+        { left: "4%", top: "18%", tx: "-18px", ty: "-22px", rot: "-8deg" },
+        { right: "4%", top: "22%", tx: "20px", ty: "-18px", rot: "7deg" },
+        { left: "2%", bottom: "16%", tx: "-16px", ty: "16px", rot: "6deg" },
+        { right: "3%", bottom: "14%", tx: "18px", ty: "18px", rot: "-7deg" }
+      ];
+
+      spots.forEach((s, idx) => {
+        const chip = document.createElement("div");
+        chip.className = "dance-chip";
+        chip.style.left = s.left || "auto";
+        chip.style.right = s.right || "auto";
+        chip.style.top = s.top || "auto";
+        chip.style.bottom = s.bottom || "auto";
+        chip.style.setProperty("--tx", s.tx);
+        chip.style.setProperty("--ty", s.ty);
+        chip.style.setProperty("--rot", s.rot);
+        chip.style.animationDelay = (idx * 0.14) + "s";
+        chip.textContent = idx === 0 ? `✨ Wish #${wishNum}` : wishText.slice(0, 46) + (wishText.length > 46 ? "…" : "");
+        field.appendChild(chip);
+        setTimeout(() => chip.remove(), 4500);
+      });
+    }
+
+    function openRandomWish() {
+      const total = GIFT_CONTENT.wishes.length;
+      if (remainingWishIndices.length === 0) {
+        remainingWishIndices = Array.from({ length: total }, (_, i) => i);
+      }
+
+      const pickPos = Math.floor(Math.random() * remainingWishIndices.length);
+      const wishIdx = remainingWishIndices.splice(pickPos, 1)[0];
+      openedCount = Math.min(total, openedCount + 1);
+
+      const jar = document.getElementById("wishJarBtn");
+      jar.classList.remove("shake");
+      void jar.offsetWidth;
+      jar.classList.add("shake");
+
+      const wishText = GIFT_CONTENT.wishes[wishIdx];
+      floatingHistory.unshift({ num: wishIdx + 1, text: wishText });
+      floatingHistory = floatingHistory.slice(0, 3);
+
+      const stage = document.getElementById("jarFlowStage");
+      stage.innerHTML = floatingHistory.map((item, idx) => `
+        <div class="floating-note depth-${idx}">
+          <div class="note-meta">WISH #${item.num} OF ${total}</div>
+          <div class="note-body">"${item.text}"</div>
+        </div>
+      `).join("");
+
+      spawnDancingNotesAroundJar(wishText, wishIdx + 1);
+      document.getElementById("wishCounter").textContent = `${openedCount} / ${total} opened`;
+    }
+
+    document.getElementById("wishJarBtn").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openRandomWish();
+      }
+    });
+
+    renderText();
+    initFallingLeaves();
+    renderTree();
+  </script>
+</body>
+</html>
